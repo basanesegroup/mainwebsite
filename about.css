@@ -75,7 +75,7 @@
   content: '';
   position: absolute;
   top: 0; left: 0; right: 0;
-  height: 3px;
+  height: 15px;
   background: linear-gradient(90deg, var(--accent), var(--accent-lt));
   opacity: 0;
   transition: opacity var(--transition);
@@ -272,7 +272,7 @@
   content: '';
   position: absolute;
   top: 0; left: 0; right: 0;
-  height: 3px;
+  height: 15px;
   background: linear-gradient(90deg, var(--accent), var(--accent-lt));
   opacity: 0;
   transition: opacity var(--transition);

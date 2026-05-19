@@ -294,7 +294,7 @@
   content: '';
   position: absolute;
   top: 0; left: 0; right: 0;
-  height: 3px;
+  height: 15px;
   border-radius: var(--radius-lg) var(--radius-lg) 0 0;
   background: linear-gradient(90deg, var(--accent), var(--accent-lt));
   opacity: 0;
@@ -347,7 +347,7 @@
   content: '';
   position: absolute;
   top: 0; left: 0; right: 0;
-  height: 3px;
+  height: 15px;
   background: linear-gradient(90deg, var(--accent), var(--accent-lt));
   opacity: 0;
   transition: opacity var(--transition);
@@ -365,12 +365,11 @@
 .service-card.featured .service-list li::before { color: var(--accent-lt); }
 .service-card.featured::after {
   background: linear-gradient(90deg, var(--accent), var(--accent-lt));
-  opacity: 1;
 }
 
 .featured-badge {
   position: absolute;
-  top: 10px;
+  top: 20px;
   left: 50%;
   transform: translateX(-50%);
   background: linear-gradient(90deg, var(--accent), var(--accent-lt));
