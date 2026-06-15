@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Readiness Survey</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f4f5f7;
+      color: #1a1a2e;
+      min-height: 100vh;
+      padding: 40px 16px 80px;
+    }
+
+    .survey-wrapper {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .survey-header {
+      background: #1a1a2e;
+      color: #fff;
+      border-radius: 12px 12px 0 0;
+      padding: 40px 48px 36px;
+    }
+
+    .survey-header .label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #a0aec0;
+      margin-bottom: 12px;
+    }
+
+    .survey-header h1 {
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 14px;
+    }
+
+    .survey-header p {
+      font-size: 15px;
+      line-height: 1.6;
+      color: #cbd5e0;
+    }
+
+    .progress-bar-wrap {
+      background: #e2e8f0;
+      height: 4px;
+    }
+
+    .progress-bar {
+      height: 4px;
+      background: #4a90e2;
+      width: 0%;
+      transition: width 0.4s ease;
+    }
+
+    .survey-body {
+      background: #fff;
+      border-radius: 0 0 12px 12px;
+      padding: 0 48px 48px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    }
+
+    /* Sections */
+    .section {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+    .section.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #4a90e2;
+      padding-top: 40px;
+      margin-bottom: 28px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    /* Questions */
+    .question {
+      margin-bottom: 32px;
+    }
+
+    .question label {
+      display: block;
+      font-size: 15px;
+      font-weight: 600;
+      color: #1a1a2e;
+      margin-bottom: 6px;
+      line-height: 1.4;
+    }
+
+    .question .hint {
+      font-size: 13px;
+      color: #718096;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    /* Radio / Checkbox grid */
+    .options-grid {
+      display: grid;
+      gap: 8px;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+      user-select: none;
+    }
+
+    .option-item:hover {
+      border-color: #4a90e2;
+      background: #f0f6ff;
+    }
+
+    .option-item input[type="radio"],
+    .option-item input[type="checkbox"] {
+      accent-color: #4a90e2;
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .option-item input:checked ~ .option-label {
+      color: #1a1a2e;
+      font-weight: 500;
+    }
+
+    .option-item:has(input:checked) {
+      border-color: #4a90e2;
+      background: #f0f6ff;
+    }
+
+    .option-label {
+      font-size: 14px;
+      color: #2d3748;
+      line-height: 1.4;
+    }
+
+    /* Scale */
+    .scale-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .scale-label-ends {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #718096;
+      margin-top: 6px;
+    }
+
+    .scale-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      border: 1.5px solid #e2e8f0;
+      background: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      color: #4a5568;
+      cursor: pointer;
+      transition: all 0.15s;
+      flex-shrink: 0;
+    }
+
+    .scale-btn:hover {
+      border-color: #4a90e2;
+      background: #f0f6ff;
+      color: #4a90e2;
+    }
+
+    .scale-btn.selected {
+      background: #4a90e2;
+      border-color: #4a90e2;
+      color: #fff;
+    }
+
+    /* Text inputs */
+    textarea, input[type="text"] {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 14px;
+      color: #1a1a2e;
+      font-family: inherit;
+      resize: vertical;
+      transition: border-color 0.15s;
+      background: #fff;
+    }
+
+    textarea:focus, input[type="text"]:focus {
+      outline: none;
+      border-color: #4a90e2;
+      box-shadow: 0 0 0 3px rgba(74,144,226,0.12);
+    }
+
+    textarea { min-height: 96px; }
+
+    /* Navigation */
+    .nav-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 40px;
+      padding-top: 28px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .btn {
+      padding: 12px 28px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all 0.15s;
+    }
+
+    .btn-back {
+      background: transparent;
+      color: #718096;
+      border: 1.5px solid #e2e8f0;
+    }
+    .btn-back:hover { border-color: #a0aec0; color: #4a5568; }
+
+    .btn-next {
+      background: #4a90e2;
+      color: #fff;
+    }
+    .btn-next:hover { background: #3a7bd5; }
+
+    .btn-submit {
+      background: #2f855a;
+      color: #fff;
+    }
+    .btn-submit:hover { background: #276749; }
+
+    .step-indicator {
+      font-size: 13px;
+      color: #a0aec0;
+    }
+
+    /* Thank you screen */
+    #thank-you {
+      display: none;
+      text-align: center;
+      padding: 64px 48px;
+      animation: fadeIn 0.4s ease;
+    }
+
+    #thank-you .checkmark {
+      width: 64px;
+      height: 64px;
+      background: #c6f6d5;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+      font-size: 28px;
+    }
+
+    #thank-you h2 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #1a1a2e;
+    }
+
+    #thank-you p {
+      font-size: 15px;
+      color: #718096;
+      line-height: 1.6;
+      max-width: 400px;
+      margin: 0 auto 32px;
+    }
+
+    .summary-box {
+      background: #f7fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 24px;
+      text-align: left;
+      font-size: 13px;
+      color: #4a5568;
+      line-height: 1.7;
+      max-height: 320px;
+      overflow-y: auto;
+    }
+
+    .summary-box h3 {
+      font-size: 13px;
+      font-weight: 700;
+      color: #1a1a2e;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .summary-item {
+      margin-bottom: 12px;
+    }
+
+    .summary-item .q { font-weight: 600; color: #2d3748; }
+    .summary-item .a { color: #4a5568; margin-top: 2px; }
+
+    .btn-print {
+      background: #fff;
+      color: #4a5568;
+      border: 1.5px solid #e2e8f0;
+      margin-top: 20px;
+    }
+    .btn-print:hover { border-color: #a0aec0; }
+
+    /* Submission states */
+    .submitting-overlay {
+      display: none;
+      text-align: center;
+      padding: 64px 48px;
+    }
+    .submitting-overlay.active { display: block; }
+
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 3px solid #e2e8f0;
+      border-top-color: #4a90e2;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      margin: 0 auto 20px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .error-box {
+      display: none;
+      background: #fff5f5;
+      border: 1.5px solid #feb2b2;
+      border-radius: 8px;
+      padding: 16px 20px;
+      color: #c53030;
+      font-size: 14px;
+      margin-top: 16px;
+      line-height: 1.5;
+    }
+    .error-box.active { display: block; }
+
+    @media (max-width: 600px) {
+      .survey-header, .survey-body { padding-left: 24px; padding-right: 24px; }
+      .scale-row { gap: 5px; }
+      .scale-btn { width: 36px; height: 36px; font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="survey-wrapper">
+  <div class="survey-header">
+    <div class="label">New Client Onboarding</div>
+    <h1>AI Readiness Survey</h1>
+    <p>Help us understand where you and your team stand with AI today so we can tailor our support to what you actually need in your real estate business.</p>
+  </div>
+
+  <div class="progress-bar-wrap">
+    <div class="progress-bar" id="progress-bar"></div>
+  </div>
+
+  <div class="survey-body">
+
+    <!-- Section 1: Basic Info -->
+    <div class="section active" id="section-1">
+      <div class="section-title">About You</div>
+
+      <div class="question">
+        <label>What best describes your role?</label>
+        <div class="options-grid">
+          <label class="option-item">
+            <input type="radio" name="q_role" value="Realtor / Agent" />
+            <span class="option-label">Realtor / Agent</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="q_role" value="Broker / Broker-Owner" />
+            <span class="option-label">Broker / Broker-Owner</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="q_role" value="Transaction Coordinator" />
+            <span class="option-label">Transaction Coordinator</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="q_role" value="Marketing Coordinator" />
+            <span class="option-label">Marketing Coordinator</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="q_role" value="Admin / Executive Assistant" />
+            <span class="option-label">Admin / Executive Assistant</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="q_role" value="Other" />
+            <span class="option-label">Other</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="question">
+        <label>How would you describe your team setup?</label>
+        <div class="options-grid">
+          <label class="option-item">
+            <input type="radio" name="q_size" value="Solo agent" />
+            <span class="option-label">Solo agent</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="q_size" value="Small team (2–5 people)" />
+            <span class="option-label">Small team (2–5 people)</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="q_size" value="Mid-size team (6–15 people)" />
+            <span class="option-label">Mid-size team (6–15 people)</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="q_size" value="Brokerage (15+ agents)" />
+            <span class="option-label">Brokerage (15+ agents)</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="question">
+        <label>What market or area do you primarily work in?</label>
+        <input type="text" name="q_market" placeholder="e.g. Metro Atlanta, South Florida, suburban Phoenix…" />
+      </div>
+    </div>
+
+    <!-- Section 2: Current AI Usage -->
+    <div class="section" id="section-2">
+      <div class="section-title">Current AI Usage</div>
+
+      <div class="question">
+        <label>Does your team currently use any AI tools?</label>
+        <div class="options-grid">
+          <label class="option-item">
+            <input type="radio" name="q_using_ai" value="Yes, regularly" />
+            <span class="option-label">Yes, regularly</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="q_using_ai" value="Yes, occasionally" />
+            <span class="option-label">Yes, occasionally</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="q_using_ai" value="We've tried a few things but nothing consistent" />
+            <span class="option-label">We've tried a few things but nothing consistent</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="q_using_ai" value="No, we haven't started yet" />
+            <span class="option-label">No, we haven't started yet</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="question">
+        <label>Which AI tools or platforms does your team use? <span style="font-weight:400;color:#718096">(Select all that apply)</span></label>
+        <div class="options-grid">
+          <label class="option-item">
+            <input type="checkbox" name="q_tools" value="ChatGPT (OpenAI)" />
+            <span class="option-label">ChatGPT (OpenAI)</span>
+          </label>
+          <label class="option-item">
+            <input type="checkbox" name="q_tools" value="Claude (Anthropic)" />
+            <span class="option-label">Claude (Anthropic)</span>
+          </label>
+          <label class="option-item">
+            <input type="checkbox" name="q_tools" value="Gemini (Google)" />
+            <span class="option-label">Gemini (Google)</span>
+          </label>
+          <label class="option-item">
+            <input type="checkbox" name="q_tools" value="Microsoft Copilot" />
+            <span class="option-label">Microsoft Copilot</span>
+          </label>
+          <label class="option-item">
+            <input type="checkbox" name="q_tools" value="Grammarly / writing assistants" />
+            <span class="option-label">Grammarly / writing assistants</span>
+          </label>
+          <label class="option-item">
+            <input type="checkbox" name="q_tools" value="AI inside my CRM (e.g. kvCORE, Follow Up Boss, HubSpot)" />
+            <span class="option-label">AI inside my CRM (e.g. kvCORE, Follow Up Boss, HubSpot)</span>
+          </label>
+          <label class="option-item">
+            <input type="checkbox" name="q_tools" value="Canva AI or other design tools" />
+            <span class="option-label">Canva AI or other design tools</span>
+          </label>
+          <label class="option-item">
+            <input type="checkbox" name="q_tools" value="Real estate-specific AI tools (e.g. Likely AI, Structurely, Offrs)" />
+            <span class="option-label">Real estate-specific AI tools (e.g. Likely AI, Structurely, Offrs)</span>
+          </label>
+          <label class="option-item">
+            <input type="checkbox" name="q_tools" value="None yet" />
+            <span class="option-label">None yet</span>
+          </label>
+          <label class="option-item">
+            <input type="checkbox" name="q_tools" value="Other" />
+            <span class="option-label">Other</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="question">
+        <label>If you use other AI tools not listed above, which ones?</label>
+        <input type="text" name="q_tools_other" placeholder="Type here…" />
+      </div>
+
+      <div class="question">
+        <label>How often does your team use AI tools?</label>
+        <div class="options-grid">
+          <label class="option-item">
+            <input type="radio" name="q_frequency" value="Multiple times a day" />
+            <span class="option-label">Multiple times a day</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="q_frequency" value="A few times a week" />
+            <span class="option-label">A few times a week</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="q_frequency" value="A few times a month" />
+            <span class="option-label">A few times a month</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="q_frequency" value="Rarely" />
+            <span class="option-label">Rarely</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="q_frequency" value="Not at all" />
+            <span class="option-label">Not at all</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 3: Use Cases -->
+    <div class="section" id="section-3">
+      <div class="section-title">How You Use AI</div>
+
+      <div class="question">
+        <label>What do you use AI for today? <span style="font-weight:400;color:#718096">(Select all that apply)</span></label>
+        <div class="options-grid">
+          <label class="option-item">
+            <input type="checkbox" name="q_use_cases" value="Writing listing descriptions" />
+            <span class="option-label">Writing listing descriptions</span>
+          </label>
+          <label class="option-item">
+            <input type="checkbox" name="q_use_cases" value="Writing emails or follow-ups with clients and leads" />
+            <span class="option-label">Writing emails or follow-ups with clients and leads</span>
+          </label>
+          <label class="option-item">
+            <input type="checkbox" name="q_use_cases" value="Social media posts for listings or personal branding" />
+            <span class="option-label">Social media posts for listings or personal branding</span>
+          </label>
+          <label class="option-item">
+            <input type="checkbox" name="q_use_cases" value="Preparing CMAs or market reports" />
+            <span class="option-label">Preparing CMAs or market reports</span>
+          </label>
+          <label class="option-item">
+            <input type="checkbox" name="q_use_cases" value="Summarizing contracts, disclosures, or documents" />
+            <span class="option-label">Summarizing contracts, disclosures, or documents</span>
+          </label>
+          <label class="option-item">
+            <input type="checkbox" name="q_use_cases" value="Responding to leads or inquiries faster" />
+            <span class="option-label">Responding to leads or inquiries faster</span>
+          </label>
+          <label class="option-item">
+            <input type="checkbox" name="q_use_cases" value="Creating marketing materials (flyers, brochures, ads)" />
+            <span class="option-label">Creating marketing materials (flyers, brochures, ads)</span>
+          </label>
+          <label class="option-item">
+            <input type="checkbox" name="q_use_cases" value="Researching neighborhoods, schools, or market data" />
+            <span class="option-label">Researching neighborhoods, schools, or market data</span>
+          </label>
+          <label class="option-item">
+            <input type="checkbox" name="q_use_cases" value="Scheduling, task management, or admin work" />
+            <span class="option-label">Scheduling, task management, or admin work</span>
+          </label>
+          <label class="option-item">
+            <input type="checkbox" name="q_use_cases" value="I don't use it for anything specific yet" />
+            <span class="option-label">I don't use it for anything specific yet</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="question">
+        <label>Are there tasks in your business where you wish AI could help, but you haven't found the right solution yet?</label>
+        <textarea name="q_wish_list" placeholder="e.g. We spend too much time writing follow-up emails after showings. We'd love something that drafts those automatically…"></textarea>
+      </div>
+    </div>
+
+    <!-- Section 4: Comfort & Confidence -->
+    <div class="section" id="section-4">
+      <div class="section-title">Comfort &amp; Confidence</div>
+
+      <div class="question">
+        <label>How would you describe your team's overall comfort level with AI?</label>
+        <div class="hint">1 = Very uncomfortable, 5 = Very comfortable</div>
+        <div class="scale-row" id="scale-comfort"></div>
+        <div class="scale-label-ends">
+          <span>Very uncomfortable</span>
+          <span>Very comfortable</span>
+        </div>
+      </div>
+
+      <div class="question">
+        <label>How confident are you that AI is being used effectively at your company right now?</label>
+        <div class="options-grid">
+          <label class="option-item">
+            <input type="radio" name="q_confidence" value="Very confident — it's working well for us" />
+            <span class="option-label">Very confident — it's working well for us</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="q_confidence" value="Somewhat confident — we're figuring it out" />
+            <span class="option-label">Somewhat confident — we're figuring it out</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="q_confidence" value="Not very confident — we're not sure how to use it well" />
+            <span class="option-label">Not very confident — we're not sure how to use it well</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="q_confidence" value="N/A — we're not using AI yet" />
+            <span class="option-label">N/A — we're not using AI yet</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="question">
+        <label>What are your biggest concerns or hesitations about AI? <span style="font-weight:400;color:#718096">(Select all that apply)</span></label>
+        <div class="options-grid">
+          <label class="option-item">
+            <input type="checkbox" name="q_concerns" value="Accuracy — I don't always trust the output" />
+            <span class="option-label">Accuracy — I don't always trust the output</span>
+          </label>
+          <label class="option-item">
+            <input type="checkbox" name="q_concerns" value="Privacy and data security" />
+            <span class="option-label">Privacy and data security</span>
+          </label>
+          <label class="option-item">
+            <input type="checkbox" name="q_concerns" value="Not knowing which tool to use or where to start" />
+            <span class="option-label">Not knowing which tool to use or where to start</span>
+          </label>
+          <label class="option-item">
+            <input type="checkbox" name="q_concerns" value="Cost" />
+            <span class="option-label">Cost</span>
+          </label>
+          <label class="option-item">
+            <input type="checkbox" name="q_concerns" value="Getting the team to adopt new tools" />
+            <span class="option-label">Getting the team to adopt new tools</span>
+          </label>
+          <label class="option-item">
+            <input type="checkbox" name="q_concerns" value="It replacing jobs at my company" />
+            <span class="option-label">It replacing jobs at my company</span>
+          </label>
+          <label class="option-item">
+            <input type="checkbox" name="q_concerns" value="No major concerns" />
+            <span class="option-label">No major concerns</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 5: Goals -->
+    <div class="section" id="section-5">
+      <div class="section-title">Goals &amp; Priorities</div>
+
+      <div class="question">
+        <label>What is the single biggest outcome you're hoping to get from working with us?</label>
+        <div class="options-grid">
+          <label class="option-item">
+            <input type="radio" name="q_goal" value="Spend less time on admin, emails, and paperwork" />
+            <span class="option-label">Spend less time on admin, emails, and paperwork</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="q_goal" value="Write better listings and marketing content" />
+            <span class="option-label">Write better listings and marketing content</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="q_goal" value="Respond to leads faster and convert more of them" />
+            <span class="option-label">Respond to leads faster and convert more of them</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="q_goal" value="Close more deals and grow my volume" />
+            <span class="option-label">Close more deals and grow my volume</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="q_goal" value="Understand AI well enough to make smart decisions about it" />
+            <span class="option-label">Understand AI well enough to make smart decisions about it</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="q_goal" value="Stay ahead of other agents using AI" />
+            <span class="option-label">Stay ahead of other agents using AI</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="question">
+        <label>How soon are you looking to make changes or improvements?</label>
+        <div class="options-grid">
+          <label class="option-item">
+            <input type="radio" name="q_timeline" value="Right away" />
+            <span class="option-label">Right away</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="q_timeline" value="Within the next 1–3 months" />
+            <span class="option-label">Within the next 1–3 months</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="q_timeline" value="Within the next 6 months" />
+            <span class="option-label">Within the next 6 months</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="q_timeline" value="No fixed timeline, just exploring" />
+            <span class="option-label">No fixed timeline, just exploring</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="question">
+        <label>Is there anything else you'd like us to know before we get started?</label>
+        <textarea name="q_other" placeholder="Anything specific about your market, your team setup, or where you're struggling that would help us get started on the right foot…"></textarea>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="nav-row" id="nav-row">
+      <button class="btn btn-back" id="btn-back" onclick="prevSection()" style="visibility:hidden">← Back</button>
+      <span class="step-indicator" id="step-indicator">Step 1 of 5</span>
+      <button class="btn btn-next" id="btn-next" onclick="nextSection()">Next →</button>
+    </div>
+
+    <!-- Submitting -->
+    <div class="submitting-overlay" id="submitting">
+      <div class="spinner"></div>
+      <p style="color:#718096;font-size:15px;">Sending your responses…</p>
+    </div>
+
+    <!-- Error -->
+    <div class="error-box" id="error-box">
+      Something went wrong sending your responses. Please try again, or email us directly at <strong>paul@basanesegroup.com</strong>.
+      <br><br>
+      <button class="btn btn-next" style="font-size:13px;padding:8px 20px;" onclick="retrySubmit()">Try again</button>
+    </div>
+
+    <!-- Thank You -->
+    <div id="thank-you">
+      <div class="checkmark">✓</div>
+      <h2>Thanks for filling this out!</h2>
+      <p>We'll review your answers before our first conversation so we can hit the ground running together.</p>
+      <div class="summary-box" id="summary-box">
+        <h3>Your Responses</h3>
+        <div id="summary-content"></div>
+      </div>
+      <button class="btn btn-print" onclick="window.print()">Print / Save as PDF</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // -------------------------------------------------------
+  // SETUP: Replace this URL with your Formspree endpoint.
+  // 1. Go to https://formspree.io and sign up (free).
+  // 2. Click "New Form", name it "AI Onboarding Survey".
+  // 3. Copy the endpoint URL (looks like https://formspree.io/f/abcdefgh).
+  // 4. Paste it below, replacing the placeholder.
+  // -------------------------------------------------------
+  const FORMSPREE_URL = 'https://formspree.io/f/YOUR_FORM_ID';
+
+  const totalSections = 5;
+  let currentSection = 1;
+  let lastAnswers = null;
+
+  // Build comfort scale
+  const scaleContainer = document.getElementById('scale-comfort');
+  for (let i = 1; i <= 5; i++) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'scale-btn';
+    btn.textContent = i;
+    btn.dataset.value = i;
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.scale-btn').forEach(b => b.classList.remove('selected'));
+      this.classList.add('selected');
+      this.dataset.selected = 'true';
+    });
+    scaleContainer.appendChild(btn);
+  }
+
+  function updateProgress() {
+    const pct = ((currentSection - 1) / totalSections) * 100;
+    document.getElementById('progress-bar').style.width = pct + '%';
+    document.getElementById('step-indicator').textContent = `Step ${currentSection} of ${totalSections}`;
+    document.getElementById('btn-back').style.visibility = currentSection > 1 ? 'visible' : 'hidden';
+    document.getElementById('btn-next').textContent = currentSection === totalSections ? 'Submit' : 'Next →';
+    document.getElementById('btn-next').className = currentSection === totalSections ? 'btn btn-submit' : 'btn btn-next';
+  }
+
+  function showSection(n) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById(`section-${n}`).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    updateProgress();
+  }
+
+  function nextSection() {
+    if (currentSection < totalSections) {
+      currentSection++;
+      showSection(currentSection);
+    } else {
+      submitSurvey();
+    }
+  }
+
+  function prevSection() {
+    if (currentSection > 1) {
+      currentSection--;
+      showSection(currentSection);
+    }
+  }
+
+  function getChecked(name) {
+    return Array.from(document.querySelectorAll(`input[name="${name}"]:checked`)).map(i => i.value).join(', ') || '—';
+  }
+
+  function getRadio(name) {
+    const el = document.querySelector(`input[name="${name}"]:checked`);
+    return el ? el.value : '—';
+  }
+
+  function getText(name) {
+    const el = document.querySelector(`input[name="${name}"], textarea[name="${name}"]`);
+    return el && el.value.trim() ? el.value.trim() : '—';
+  }
+
+  function getScale() {
+    const selected = document.querySelector('.scale-btn.selected');
+    return selected ? selected.dataset.value + ' / 5' : '—';
+  }
+
+  function collectAnswers() {
+    return [
+      { q: 'Role', a: getRadio('q_role') },
+      { q: 'Team setup', a: getRadio('q_size') },
+      { q: 'Market / area', a: getText('q_market') },
+      { q: 'Currently using AI?', a: getRadio('q_using_ai') },
+      { q: 'AI tools used', a: getChecked('q_tools') },
+      { q: 'Other tools', a: getText('q_tools_other') },
+      { q: 'Frequency of AI use', a: getRadio('q_frequency') },
+      { q: 'AI use cases', a: getChecked('q_use_cases') },
+      { q: 'Unmet AI needs', a: getText('q_wish_list') },
+      { q: 'Team comfort level (1–5)', a: getScale() },
+      { q: 'Confidence in current AI use', a: getRadio('q_confidence') },
+      { q: 'Concerns about AI', a: getChecked('q_concerns') },
+      { q: 'Primary goal', a: getRadio('q_goal') },
+      { q: 'Timeline', a: getRadio('q_timeline') },
+      { q: 'Anything else', a: getText('q_other') },
+    ];
+  }
+
+  function showThankYou(answers) {
+    const summaryContent = document.getElementById('summary-content');
+    summaryContent.innerHTML = answers.map(item => `
+      <div class="summary-item">
+        <div class="q">${item.q}</div>
+        <div class="a">${item.a}</div>
+      </div>
+    `).join('');
+
+    document.getElementById('progress-bar').style.width = '100%';
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById('nav-row').style.display = 'none';
+    document.getElementById('submitting').classList.remove('active');
+    document.getElementById('thank-you').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function retrySubmit() {
+    document.getElementById('error-box').classList.remove('active');
+    sendToFormspree(lastAnswers);
+  }
+
+  async function sendToFormspree(answers) {
+    document.getElementById('submitting').classList.add('active');
+    document.getElementById('error-box').classList.remove('active');
+
+    // Build a plain-text email body so it's easy to read in your inbox
+    const body = answers.map(a => `${a.q}:\n${a.a}`).join('\n\n');
+
+    // Also send each field individually so Formspree's dashboard is readable
+    const payload = { _subject: 'New AI Readiness Survey Submission', summary: body };
+    answers.forEach(a => { payload[a.q] = a.a; });
+
+    try {
+      const res = await fetch(FORMSPREE_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+
+      if (res.ok) {
+        showThankYou(answers);
+      } else {
+        throw new Error('Non-OK response');
+      }
+    } catch (err) {
+      document.getElementById('submitting').classList.remove('active');
+      document.getElementById('error-box').classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+
+  function submitSurvey() {
+    lastAnswers = collectAnswers();
+
+    document.getElementById('progress-bar').style.width = '100%';
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById('nav-row').style.display = 'none';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    sendToFormspree(lastAnswers);
+  }
+
+  updateProgress();
+</script>
+
+</body>
+</html>
