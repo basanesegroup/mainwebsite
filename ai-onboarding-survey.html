@@ -3,16 +3,42 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Readiness Survey</title>
+  <title>AI Readiness Survey — Basanese Strategy Group</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --navy:        #1C2B4A;
+      --navy-deep:   #111827;
+      --slate:       #2E4785;
+      --accent:      #C47D10;
+      --accent-lt:   #E09728;
+      --accent-pale: #FFF3DC;
+      --bg:          #FAFAF8;
+      --bg-warm:     #F5F1EA;
+      --surface:     #FFFFFF;
+      --text:        #1A1F2E;
+      --text-muted:  #5C6480;
+      --text-light:  #8892A8;
+      --border:      #E4DDD2;
+      --border-lt:   #EDE8E0;
+      --shadow-sm:   0 2px 10px rgba(28,43,74,.07);
+      --shadow-md:   0 8px 32px rgba(28,43,74,.11);
+      --radius:      12px;
+      --radius-pill: 50px;
+      --transition:  0.22s ease;
+    }
+
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #f4f5f7;
-      color: #1a1a2e;
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
       min-height: 100vh;
       padding: 40px 16px 80px;
+      -webkit-font-smoothing: antialiased;
     }
 
     .survey-wrapper {
@@ -20,52 +46,87 @@
       margin: 0 auto;
     }
 
+    /* Wordmark above card */
+    .survey-brand {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .survey-brand .wordmark {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -.01em;
+    }
+    .survey-brand .tagline-sm {
+      display: block;
+      font-size: .62rem;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-top: 3px;
+    }
+
     .survey-header {
-      background: #1a1a2e;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--slate) 100%);
       color: #fff;
-      border-radius: 12px 12px 0 0;
+      border-radius: var(--radius) var(--radius) 0 0;
       padding: 40px 48px 36px;
     }
 
     .survey-header .label {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 1.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      font-size: .68rem;
+      font-weight: 800;
+      letter-spacing: .15em;
       text-transform: uppercase;
-      color: #a0aec0;
-      margin-bottom: 12px;
+      color: var(--accent-lt);
+      margin-bottom: 14px;
+    }
+    .survey-header .label::before {
+      content: '';
+      display: block;
+      width: 20px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--accent-lt);
     }
 
     .survey-header h1 {
-      font-size: 26px;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.5rem, 4vw, 2rem);
       font-weight: 700;
-      line-height: 1.3;
+      line-height: 1.2;
       margin-bottom: 14px;
+      letter-spacing: -.01em;
     }
 
     .survey-header p {
       font-size: 15px;
-      line-height: 1.6;
-      color: #cbd5e0;
+      line-height: 1.65;
+      color: rgba(255,255,255,.72);
     }
 
     .progress-bar-wrap {
-      background: #e2e8f0;
+      background: var(--border);
       height: 4px;
     }
 
     .progress-bar {
       height: 4px;
-      background: #4a90e2;
+      background: linear-gradient(90deg, var(--accent), var(--accent-lt));
       width: 0%;
       transition: width 0.4s ease;
     }
 
     .survey-body {
-      background: #fff;
-      border-radius: 0 0 12px 12px;
+      background: var(--surface);
+      border-radius: 0 0 var(--radius) var(--radius);
       padding: 0 48px 48px;
-      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+      box-shadow: var(--shadow-md);
     }
 
     /* Sections */
@@ -81,14 +142,15 @@
     }
 
     .section-title {
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 1.2px;
+      font-family: 'Inter', sans-serif;
+      font-size: .68rem;
+      font-weight: 800;
+      letter-spacing: .15em;
       text-transform: uppercase;
-      color: #4a90e2;
+      color: var(--accent);
       padding-top: 40px;
       margin-bottom: 28px;
-      border-top: 1px solid #e2e8f0;
+      border-top: 1px solid var(--border-lt);
     }
 
     /* Questions */
@@ -96,18 +158,18 @@
       margin-bottom: 32px;
     }
 
-    .question label {
+    .question > label:first-child {
       display: block;
       font-size: 15px;
       font-weight: 600;
-      color: #1a1a2e;
+      color: var(--text);
       margin-bottom: 6px;
       line-height: 1.4;
     }
 
     .question .hint {
       font-size: 13px;
-      color: #718096;
+      color: var(--text-muted);
       margin-bottom: 12px;
       line-height: 1.5;
     }
@@ -123,39 +185,39 @@
       align-items: center;
       gap: 12px;
       padding: 12px 16px;
-      border: 1.5px solid #e2e8f0;
-      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
       cursor: pointer;
-      transition: border-color 0.15s, background 0.15s;
+      transition: border-color var(--transition), background var(--transition);
       user-select: none;
     }
 
     .option-item:hover {
-      border-color: #4a90e2;
-      background: #f0f6ff;
+      border-color: var(--accent);
+      background: var(--accent-pale);
     }
 
     .option-item input[type="radio"],
     .option-item input[type="checkbox"] {
-      accent-color: #4a90e2;
+      accent-color: var(--accent);
       width: 16px;
       height: 16px;
       flex-shrink: 0;
     }
 
     .option-item input:checked ~ .option-label {
-      color: #1a1a2e;
+      color: var(--text);
       font-weight: 500;
     }
 
     .option-item:has(input:checked) {
-      border-color: #4a90e2;
-      background: #f0f6ff;
+      border-color: var(--accent);
+      background: var(--accent-pale);
     }
 
     .option-label {
       font-size: 14px;
-      color: #2d3748;
+      color: var(--text-muted);
       line-height: 1.4;
     }
 
@@ -171,54 +233,56 @@
       display: flex;
       justify-content: space-between;
       font-size: 12px;
-      color: #718096;
+      color: var(--text-light);
       margin-top: 6px;
     }
 
     .scale-btn {
       width: 44px;
       height: 44px;
-      border-radius: 8px;
-      border: 1.5px solid #e2e8f0;
-      background: #fff;
+      border-radius: var(--radius);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      font-family: 'Inter', sans-serif;
       font-size: 14px;
       font-weight: 600;
-      color: #4a5568;
+      color: var(--text-muted);
       cursor: pointer;
-      transition: all 0.15s;
+      transition: all var(--transition);
       flex-shrink: 0;
     }
 
     .scale-btn:hover {
-      border-color: #4a90e2;
-      background: #f0f6ff;
-      color: #4a90e2;
+      border-color: var(--accent);
+      background: var(--accent-pale);
+      color: var(--accent);
     }
 
     .scale-btn.selected {
-      background: #4a90e2;
-      border-color: #4a90e2;
+      background: linear-gradient(135deg, var(--accent), var(--accent-lt));
+      border-color: var(--accent);
       color: #fff;
+      box-shadow: 0 4px 12px rgba(196,125,16,.3);
     }
 
     /* Text inputs */
     textarea, input[type="text"] {
       width: 100%;
       padding: 12px 14px;
-      border: 1.5px solid #e2e8f0;
-      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
       font-size: 14px;
-      color: #1a1a2e;
-      font-family: inherit;
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
       resize: vertical;
-      transition: border-color 0.15s;
-      background: #fff;
+      transition: border-color var(--transition), box-shadow var(--transition);
+      background: var(--surface);
     }
 
     textarea:focus, input[type="text"]:focus {
       outline: none;
-      border-color: #4a90e2;
-      box-shadow: 0 0 0 3px rgba(74,144,226,0.12);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(196,125,16,.12);
     }
 
     textarea { min-height: 96px; }
@@ -230,41 +294,61 @@
       align-items: center;
       margin-top: 40px;
       padding-top: 28px;
-      border-top: 1px solid #e2e8f0;
+      border-top: 1px solid var(--border-lt);
     }
 
     .btn {
-      padding: 12px 28px;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      padding: .75rem 1.75rem;
+      border-radius: var(--radius-pill);
+      font-family: 'Inter', sans-serif;
+      font-size: .88rem;
+      font-weight: 700;
       cursor: pointer;
-      border: none;
-      transition: all 0.15s;
+      border: 2px solid transparent;
+      transition: all var(--transition);
+      letter-spacing: .01em;
     }
 
     .btn-back {
       background: transparent;
-      color: #718096;
-      border: 1.5px solid #e2e8f0;
+      color: var(--text-muted);
+      border-color: var(--border);
     }
-    .btn-back:hover { border-color: #a0aec0; color: #4a5568; }
+    .btn-back:hover {
+      border-color: var(--navy);
+      color: var(--navy);
+      background: var(--bg-warm);
+    }
 
     .btn-next {
-      background: #4a90e2;
+      background: linear-gradient(135deg, var(--accent), var(--accent-lt));
       color: #fff;
+      border-color: transparent;
+      box-shadow: 0 4px 16px rgba(196,125,16,.3);
     }
-    .btn-next:hover { background: #3a7bd5; }
+    .btn-next:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(196,125,16,.42);
+    }
 
     .btn-submit {
-      background: #2f855a;
+      background: linear-gradient(135deg, var(--navy), var(--slate));
       color: #fff;
+      border-color: transparent;
+      box-shadow: 0 4px 16px rgba(28,43,74,.25);
     }
-    .btn-submit:hover { background: #276749; }
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(28,43,74,.38);
+    }
 
     .step-indicator {
       font-size: 13px;
-      color: #a0aec0;
+      color: var(--text-light);
+      font-weight: 500;
     }
 
     /* Thank you screen */
@@ -278,66 +362,73 @@
     #thank-you .checkmark {
       width: 64px;
       height: 64px;
-      background: #c6f6d5;
+      background: linear-gradient(135deg, var(--accent), var(--accent-lt));
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
       margin: 0 auto 24px;
       font-size: 28px;
+      box-shadow: 0 8px 24px rgba(196,125,16,.35);
     }
 
     #thank-you h2 {
-      font-size: 22px;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
       font-weight: 700;
       margin-bottom: 12px;
-      color: #1a1a2e;
+      color: var(--text);
     }
 
     #thank-you p {
       font-size: 15px;
-      color: #718096;
-      line-height: 1.6;
+      color: var(--text-muted);
+      line-height: 1.65;
       max-width: 400px;
       margin: 0 auto 32px;
     }
 
     .summary-box {
-      background: #f7fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
+      background: var(--bg-warm);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
       padding: 24px;
       text-align: left;
       font-size: 13px;
-      color: #4a5568;
+      color: var(--text-muted);
       line-height: 1.7;
       max-height: 320px;
       overflow-y: auto;
     }
 
     .summary-box h3 {
-      font-size: 13px;
-      font-weight: 700;
-      color: #1a1a2e;
+      font-family: 'Inter', sans-serif;
+      font-size: .68rem;
+      font-weight: 800;
+      color: var(--accent);
       margin-bottom: 12px;
       text-transform: uppercase;
-      letter-spacing: 0.8px;
+      letter-spacing: .14em;
     }
 
     .summary-item {
       margin-bottom: 12px;
     }
 
-    .summary-item .q { font-weight: 600; color: #2d3748; }
-    .summary-item .a { color: #4a5568; margin-top: 2px; }
+    .summary-item .q { font-weight: 600; color: var(--text); }
+    .summary-item .a { color: var(--text-muted); margin-top: 2px; }
 
     .btn-print {
-      background: #fff;
-      color: #4a5568;
-      border: 1.5px solid #e2e8f0;
+      background: transparent;
+      color: var(--text-muted);
+      border-color: var(--border);
       margin-top: 20px;
     }
-    .btn-print:hover { border-color: #a0aec0; }
+    .btn-print:hover {
+      border-color: var(--navy);
+      color: var(--navy);
+      background: var(--bg-warm);
+    }
 
     /* Submission states */
     .submitting-overlay {
@@ -350,8 +441,8 @@
     .spinner {
       width: 40px;
       height: 40px;
-      border: 3px solid #e2e8f0;
-      border-top-color: #4a90e2;
+      border: 3px solid var(--border);
+      border-top-color: var(--accent);
       border-radius: 50%;
       animation: spin 0.7s linear infinite;
       margin: 0 auto 20px;
@@ -362,7 +453,7 @@
       display: none;
       background: #fff5f5;
       border: 1.5px solid #feb2b2;
-      border-radius: 8px;
+      border-radius: var(--radius);
       padding: 16px 20px;
       color: #c53030;
       font-size: 14px;
@@ -370,6 +461,20 @@
       line-height: 1.5;
     }
     .error-box.active { display: block; }
+
+    .field-error {
+      display: none;
+      font-size: 12px;
+      color: #c53030;
+      margin-top: 6px;
+      font-weight: 500;
+    }
+    .field-error.active { display: block; }
+
+    input.invalid {
+      border-color: #fc8181;
+      box-shadow: 0 0 0 3px rgba(252,129,129,.15);
+    }
 
     @media (max-width: 600px) {
       .survey-header, .survey-body { padding-left: 24px; padding-right: 24px; }
@@ -381,6 +486,10 @@
 <body>
 
 <div class="survey-wrapper">
+  <div class="survey-brand">
+    <span class="wordmark">Basanese Strategy Group</span>
+    <span class="tagline-sm">AI Strategy &amp; Integration</span>
+  </div>
   <div class="survey-header">
     <div class="label">New Client Onboarding</div>
     <h1>AI Readiness Survey</h1>
@@ -396,6 +505,18 @@
     <!-- Section 1: Basic Info -->
     <div class="section active" id="section-1">
       <div class="section-title">About You</div>
+
+      <div class="question">
+        <label>Full name <span style="color:#C47D10">*</span></label>
+        <input type="text" name="q_name" id="q_name" placeholder="Jane Smith" />
+        <div class="field-error" id="err_name">Please enter your full name.</div>
+      </div>
+
+      <div class="question">
+        <label>Email address <span style="color:#C47D10">*</span></label>
+        <input type="text" name="q_email" id="q_email" placeholder="jane@example.com" />
+        <div class="field-error" id="err_email">Please enter a valid email address.</div>
+      </div>
 
       <div class="question">
         <label>What best describes your role?</label>
@@ -829,7 +950,35 @@
     updateProgress();
   }
 
+  function validateSection1() {
+    let valid = true;
+    const nameEl = document.getElementById('q_name');
+    const emailEl = document.getElementById('q_email');
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!nameEl.value.trim()) {
+      nameEl.classList.add('invalid');
+      document.getElementById('err_name').classList.add('active');
+      valid = false;
+    } else {
+      nameEl.classList.remove('invalid');
+      document.getElementById('err_name').classList.remove('active');
+    }
+
+    if (!emailRegex.test(emailEl.value.trim())) {
+      emailEl.classList.add('invalid');
+      document.getElementById('err_email').classList.add('active');
+      valid = false;
+    } else {
+      emailEl.classList.remove('invalid');
+      document.getElementById('err_email').classList.remove('active');
+    }
+
+    return valid;
+  }
+
   function nextSection() {
+    if (currentSection === 1 && !validateSection1()) return;
     if (currentSection < totalSections) {
       currentSection++;
       showSection(currentSection);
@@ -866,6 +1015,8 @@
 
   function collectAnswers() {
     return [
+      { q: 'Name', a: getText('q_name') },
+      { q: 'Email', a: getText('q_email') },
       { q: 'Role', a: getRadio('q_role') },
       { q: 'Team setup', a: getRadio('q_size') },
       { q: 'Market / area', a: getText('q_market') },
