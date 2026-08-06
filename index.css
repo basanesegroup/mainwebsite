@@ -217,7 +217,7 @@
 }
 .stat:last-child { border-right: none; }
 .stat-num {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Inter', sans-serif;
   font-size: 1.35rem;
   font-weight: 700;
   color: var(--navy);
@@ -311,7 +311,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: 'Playfair Display', serif;
+  font-family: 'Inter', sans-serif;
   font-size: 1.1rem;
   font-weight: 700;
   color: var(--accent);
@@ -485,7 +485,7 @@
   pointer-events: none;
 }
 .quote-mark {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Inter', sans-serif;
   font-size: 5rem;
   line-height: .6;
   color: var(--accent);
@@ -493,7 +493,7 @@
   margin-bottom: .75rem;
 }
 .quote-card blockquote {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Inter', sans-serif;
   font-size: 1.2rem;
   color: #fff;
   line-height: 1.6;
