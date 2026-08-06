@@ -155,20 +155,6 @@
   display: flex;
   align-items: stretch;
 }
-.trust-bar-label {
-  display: flex;
-  align-items: center;
-  padding: 1.75rem 2rem;
-  background: var(--accent-pale);
-  border-right: 1px solid var(--border);
-  font-size: .72rem;
-  font-weight: 800;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--accent);
-  white-space: nowrap;
-  gap: .5rem;
-}
 .trust-stats {
   display: flex;
   align-items: center;
@@ -544,7 +530,6 @@
   .why-us-inner  { grid-template-columns: 1fr; }
   .services-grid { grid-template-columns: 1fr; }
   .trust-bar-inner { flex-direction: column; }
-  .trust-bar-label { border-right: none; border-bottom: 1px solid var(--border); justify-content: center; }
   .trust-stats { flex-direction: column; }
   .stat { border-right: none; border-bottom: 1px solid var(--border-lt); width: 100%; }
   .cta-inner { flex-direction: column; text-align: center; }
